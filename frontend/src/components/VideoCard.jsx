@@ -6,6 +6,12 @@ import { Heart, Play, Pause } from "lucide-react";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
+// Supports both full URLs (Supabase Storage) and relative paths (/uploads/...)
+function getVideoSrc(filePath) {
+  if (filePath.startsWith("http")) return filePath;
+  return `${API_BASE}${filePath}`;
+}
+
 export default function VideoCard({ video, onLike, onBookmark, onComment }) {
   const { videoRef, isInView } = useVideoInView(0.75);
   const [muted, setMuted] = useState(true);
@@ -74,7 +80,7 @@ export default function VideoCard({ video, onLike, onBookmark, onComment }) {
       {/* Video */}
       <video
         ref={videoRef}
-        src={`${API_BASE}${video.file_path}`}
+        src={getVideoSrc(video.file_path)}
         className="h-full w-full object-cover"
         loop
         muted={muted}
